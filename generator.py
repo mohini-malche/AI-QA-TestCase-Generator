@@ -1,4 +1,4 @@
-import requests
+from ollama import chat
 from prompts import TESTCASE_PROMPT
 
 def generate_testcases(requirement):
@@ -7,14 +7,14 @@ def generate_testcases(requirement):
         requirement=requirement
     )
 
-    response = requests.post(
-        "http://localhost:11434/api/generate",
-        json={
-            "model": "llama3",
-            "prompt": prompt,
-            "stream": False
-        }
+    response = chat(
+        model="llama3",
+        messages=[
+            {
+                "role": "user",
+                "content": prompt
+            }
+        ]
     )
 
-    print(response.json())
-    return response.json()["response"]
+    return response["message"]["content"]

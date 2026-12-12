@@ -1,3 +1,4 @@
+from document_reader import read_docx
 from generator import generate_testcases
 import pandas as pd
 import os
@@ -8,17 +9,16 @@ output_folder = "../testcases"
 
 for file_name in os.listdir(requirements_folder):
 
-    if file_name.endswith(".txt"):
-
+    if file_name.endswith(".docx"):
         print(f"Processing {file_name}")
 
-        with open(
-            f"{requirements_folder}/{file_name}",
-            "r",
-            encoding="utf-8"
-        ) as file:
+        requirement = read_docx(
+    os.path.join(
+        requirements_folder,
+        file_name
+    )
+)
 
-            requirement = file.read()
 
         result = generate_testcases(requirement)
 
@@ -32,35 +32,44 @@ for file_name in os.listdir(requirements_folder):
 
                 parts = line.split("|")
 
-                if len(parts) == 5:
+                if len(parts) == 8:
                     rows.append(parts)
-
-        print(rows)
 
         df = pd.DataFrame(
             rows,
             columns=[
                 "TC_ID",
                 "Scenario",
-                "Type",
-                "Priority",
-                "Automation"
+                "Precondition",
+                 "Steps",
+                 "Expected_Result",
+                 "Type",
+                 "Priority",
+                 "Automation"
             ]
         )
 
-    from datetime import datetime
+        today = datetime.now().strftime("%Y-%m-%d")
 
-    today = datetime.now().strftime("%Y-%m-%d")
-
-    excel_name = file_name.replace(
-    ".txt",
-    f"_{today}.xlsx"
-)
-    df.to_excel(
-            f"{output_folder}/{excel_name}",
-            index=False
+        excel_name = file_name.replace(
+            ".txt",
+            f"_{today}.xlsx"
         )
 
-    print(f"{excel_name} generated")
+        base_name = os.path.splitext(file_name)[0]
+
+        output_file = os.path.join(
+        output_folder,
+        f"{base_name}_TC_{today}.xlsx"
+)
+
+
+        df.to_excel(
+        output_file,
+        index=False,
+        engine="openpyxl"
+)
+
+        print(f"{excel_name} generated")
 
 print("All files processed successfully")

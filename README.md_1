@@ -1,5 +1,0 @@
-• Developed an AI-powered Test Case Generator using Python and OpenAI APIs that automatically analyzes FSD/BRD documents and generates structured functional, validation, boundary, and negative test cases in Excel format.
-
-• Automated manual test design activities, reducing test case creation effort by approximately 70%.
-
-• Implemented support for DOCX/TXT requirement ingestion, dynamic Excel reporting, and QA-standard test case formats including Preconditions, Steps, and Expected Results.

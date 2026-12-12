@@ -16,3 +16,12 @@ Test Scenario Generation
 Test Case Generation
 Excel Export
 Reduced Manual Testing Effor
+
+### New Enhancements
+
+- Support for DOCX requirement documents
+- Structured QA test case output
+- Preconditions
+- Steps
+- Expected Results
+- Dynamic date-based Excel naming
